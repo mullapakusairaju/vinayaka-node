@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vinayaka Chavithi – Donations Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/modals.css" />
+    <link rel="stylesheet" href="css/panels.css" />
+    <style>
+      #loadingOverlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 26, 14, 0.6);
+        z-index: 9998;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .loading-spinner {
+        background: var(--cream);
+        padding: 24px 40px;
+        border-radius: 16px;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        color: var(--saffron);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(0.97);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="header-icon" aria-hidden="true">
+          <img src="images/ganehs.jpg" alt="Ganesh.png" />
+        </div>
+        <div class="header-text">
+          <h1>Vinayaka Chavithi Donations</h1>
+          <p>Vinayaka Nagar &nbsp;•&nbsp; ObulavariPalli</p>
+        </div>
+        <div class="header-year" id="headerYear">Loading…</div>
+      </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <div class="stat-val" id="statTotal">₹0</div>
+          <div class="stat-label">Total Collected</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statDonors">0</div>
+          <div class="stat-label">Total Donors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statDonations">0</div>
+          <div class="stat-label">Donations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statAvg">₹0</div>
+          <div class="stat-label">Avg. Donation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <main>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" role="tab" onclick="switchTab('donations')">
+          🪔 Donations
+        </button>
+        <button class="tab" role="tab" onclick="switchTab('donors')">
+          👤 Donors
+        </button>
+        <button class="tab" role="tab" onclick="switchTab('yearly')">
+          📊 Yearly Report
+        </button>
+      </nav>
+
+      <!-- DONATIONS PANEL -->
+      <section class="panel active" id="panel-donations">
+        <div class="section-header">
+          <h2 class="section-title">All Donations</h2>
+          <button class="btn btn-primary" onclick="openAddDonation()">
+            ＋ Add Donation
+          </button>
+        </div>
+        <div class="controls">
+          <div class="search-wrap">
+            <span class="icon">🔍</span>
+            <input
+              type="text"
+              id="donSearch"
+              placeholder="Search by donor, ID, purpose…"
+              oninput="renderDonations()"
+            />
+          </div>
+          <select id="donYear" onchange="renderDonations()">
+            <option value="">All Years</option>
+          </select>
+          <select id="donPurpose" onchange="renderDonations()">
+            <option value="">All Purposes</option>
+            <option>Pooja Expenses</option>
+            <option>Decorations</option>
+            <option>Prasadam</option>
+            <option>Sound System</option>
+            <option>Pandal</option>
+            <option>General</option>
+          </select>
+          <select id="donMode" onchange="renderDonations()">
+            <option value="">All Modes</option>
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>NEFT</option>
+            <option>Cheque</option>
+            <option>RTGS</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th onclick="sortTable('donations', 'id')">ID ↕</th>
+                <th onclick="sortTable('donations', 'donorName')">Donor ↕</th>
+                <th onclick="sortTable('donations', 'date')">Date ↕</th>
+                <th>Year</th>
+                <th onclick="sortTable('donations', 'amount')">Amount ↕</th>
+                <th>Purpose</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="donTable"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="donCount">Showing 0 records</span>
+          <div class="page-btns" id="donPages"></div>
+        </div>
+      </section>
+
+      <!-- DONORS PANEL -->
+      <section class="panel" id="panel-donors">
+        <div class="section-header">
+          <h2 class="section-title">Donor Directory</h2>
+          <button class="btn btn-primary" onclick="openAddDonor()">
+            ＋ Add Donor
+          </button>
+        </div>
+        <div class="controls">
+          <div class="search-wrap">
+            <span class="icon">🔍</span>
+            <input
+              type="text"
+              id="dnrSearch"
+              placeholder="Search name, phone, city…"
+              oninput="renderDonors()"
+            />
+          </div>
+          <select id="dnrType" onchange="renderDonors()">
+            <option value="">All Types</option>
+            <option>Individual</option>
+            <option>Family</option>
+            <option>Corporate</option>
+            <option>Trust</option>
+          </select>
+        </div>
+        <div class="donor-cards" id="donorCards"></div>
+      </section>
+
+      <!-- YEARLY PANEL -->
+      <section class="panel" id="panel-yearly">
+        <div class="section-header">
+          <h2 class="section-title">Yearly Summary</h2>
+        </div>
+        <div class="yr-grid" id="yrGrid"></div>
+        <h3 class="section-title" style="margin-bottom: 16px">
+          Purpose-wise Breakdown
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Purpose</th>
+                <th id="yrH1"></th>
+                <th id="yrH2"></th>
+                <th id="yrH3"></th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="yrPurposeTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL: Add Donation -->
+    <div
+      class="modal-overlay"
+      id="modalAddDonation"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">🪔 Add Donation</div>
+          <button class="modal-close" onclick="closeModal('modalAddDonation')">
+            ✕
+          </button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fDonorId">Donor</label>
+            <select id="fDonorId" required>
+              <option value="">Select Donor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fDate">Date</label>
+            <input type="date" id="fDate" required />
+          </div>
+          <div class="form-group">
+            <label for="fAmount">Amount (₹)</label>
+            <input
+              type="number"
+              id="fAmount"
+              placeholder="0.00"
+              min="1"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="fMode">Payment Mode</label>
+            <select id="fMode">
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>NEFT</option>
+              <option>Cheque</option>
+              <option>RTGS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fPurpose">Purpose</label>
+            <select id="fPurpose">
+              <option>Pooja Expenses</option>
+              <option>Decorations</option>
+              <option>Prasadam</option>
+              <option>Sound System</option>
+              <option>Pandal</option>
+              <option>General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fRef">Transaction Ref.</label>
+            <input type="text" id="fRef" placeholder="UTR / Cheque No." />
+          </div>
+          <div class="form-group">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option>Received</option>
+              <option>Pending</option>
+              <option>Failed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fReceipt">Receipt No.</label>
+            <input
+              type="text"
+              id="fReceipt"
+              placeholder="Auto-generated"
+              readonly
+            />
+          </div>
+          <div class="form-group full">
+            <label for="fRemarks">Remarks</label>
+            <textarea id="fRemarks" placeholder="Optional notes…"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal('modalAddDonation')">
+            Cancel
+          </button>
+          <button class="btn-save" onclick="saveDonation()">
+            Save Donation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Add Donor -->
+    <div
+      class="modal-overlay"
+      id="modalAddDonor"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">👤 Add Donor</div>
+          <button class="modal-close" onclick="closeModal('modalAddDonor')">
+            ✕
+          </button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="dFirst">First Name</label>
+            <input type="text" id="dFirst" placeholder="First name" required />
+          </div>
+          <div class="form-group">
+            <label for="dLast">Last Name</label>
+            <input type="text" id="dLast" placeholder="Last name" />
+          </div>
+          <div class="form-group">
+            <label for="dPhone">Phone</label>
+            <input type="tel" id="dPhone" placeholder="10-digit mobile" />
+          </div>
+          <div class="form-group">
+            <label for="dEmail">Email</label>
+            <input type="email" id="dEmail" placeholder="email@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="dType">Donor Type</label>
+            <select id="dType">
+              <option>Individual</option>
+              <option>Family</option>
+              <option>Corporate</option>
+              <option>Trust</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dCity">City</label>
+            <input type="text" id="dCity" placeholder="City" />
+          </div>
+          <div class="form-group full">
+            <label for="dAddress">Address</label>
+            <textarea
+              id="dAddress"
+              placeholder="Full address"
+              style="min-height: 60px"
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal('modalAddDonor')">
+            Cancel
+          </button>
+          <button class="btn-save" onclick="saveDonor()">Save Donor</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Detail View -->
+    <div class="modal-overlay" id="modalDetail" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title" id="detailTitle">Details</div>
+          <button class="modal-close" onclick="closeModal('modalDetail')">
+            ✕
+          </button>
+        </div>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <!-- SCRIPTS (load order matters) -->
+    <script src="js/api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

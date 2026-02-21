@@ -1,0 +1,165 @@
+/* ================================================================
+   BASE.CSS  —  CSS Variables, Reset, Typography
+   Vinayaka Chavithi Donations Management System
+   ================================================================ */
+
+/* ── CSS Custom Properties ──────────────────────────────────────── */
+:root {
+  /* Brand Colors */
+  --saffron:    #E8620A;
+  --deep-gold:  #C4830A;
+  --gold:       #F5A623;
+  --cream:      #FDF6E3;
+  --warm-bg:    #FFF8ED;
+  --lotus:      #C0392B;
+  --green:      #27AE60;
+
+  /* Text Colors */
+  --dark:       #2C1A0E;
+  --mid:        #6B4226;
+  --muted:      #A07850;
+
+  /* Surface Colors */
+  --card-bg:    #FFFBF4;
+  --border:     #EDD9A3;
+  --shadow:     rgba(200, 120, 30, 0.15);
+
+  /* Typography */
+  --font-display: 'Philosopher', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-devanagari: 'Tiro Devanagari Sanskrit', serif;
+
+  /* Spacing Scale */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+
+  /* Border Radius */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-base:   0.2s ease;
+  --transition-slow:   0.3s ease;
+
+  /* Z-index layers */
+  --z-dropdown: 100;
+  --z-modal:    1000;
+  --z-toast:    9999;
+}
+
+/* ── Reset & Box Model ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base Element Styles ────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--warm-bg);
+  color: var(--dark);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Headings ────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+/* ── Links ──────────────────────────────────────────────────────── */
+a {
+  color: var(--saffron);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--deep-gold); }
+
+/* ── Form Elements Base ─────────────────────────────────────────── */
+button, input, select, textarea {
+  font-family: var(--font-body);
+  font-size: inherit;
+}
+
+input, select, textarea {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);  /* was 10px */
+  background: white;
+  color: var(--dark);
+  outline: none;
+  transition: border-color var(--transition-base);
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--saffron);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* ── Code ──────────────────────────────────────────────────────── */
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── Scrollbar Styling (WebKit) ─────────────────────────────────── */
+::-webkit-scrollbar          { width: 8px; height: 8px; }
+::-webkit-scrollbar-track    { background: var(--warm-bg); }
+::-webkit-scrollbar-thumb    { background: var(--border); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Focus Visible (Accessibility) ─────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* ── Selection ──────────────────────────────────────────────────── */
+::selection {
+  background: rgba(232, 98, 10, 0.2);
+  color: var(--dark);
+}
+
+/* ── Responsive Base ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+}
+
+/* ── Image Base ────────────────────────────────────────────── */
+.header-icon img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;          /* circular — change to 12px for rounded square */
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  
+}

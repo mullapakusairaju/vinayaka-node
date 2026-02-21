@@ -1,0 +1,459 @@
+/* ================================================================
+   COMPONENTS.CSS  —  Buttons, Badges, Table, Cards, Toast, Pagination
+   Vinayaka Chavithi Donations Management System
+   ================================================================ */
+
+/* ── BUTTONS ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--dark);
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--saffron);
+  border-color: var(--saffron);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #C4540A;
+  box-shadow: 0 4px 14px rgba(232, 98, 10, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Tab buttons */
+.tab {
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all var(--transition-base);
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: var(--saffron);
+  color: white;
+  box-shadow: 0 4px 14px rgba(232, 98, 10, 0.35);
+}
+
+.tab:hover:not(.active) {
+  background: rgba(232, 98, 10, 0.08);
+  color: var(--saffron);
+}
+
+/* Page buttons */
+.page-btn {
+  padding: 6px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--dark);
+  transition: all var(--transition-fast);
+}
+
+.page-btn.active {
+  background: var(--saffron);
+  color: white;
+  border-color: var(--saffron);
+}
+
+.page-btn:hover:not(.active) {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+
+/* Action icon buttons */
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: background var(--transition-fast);
+  line-height: 1;
+}
+
+.action-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ── BADGES ─────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.badge-gold   { background: #FEF3C7; color: #92400E; }
+.badge-green  { background: #D1FAE5; color: #065F46; }
+.badge-red    { background: #FEE2E2; color: #991B1B; }
+.badge-blue   { background: #DBEAFE; color: #1E40AF; }
+.badge-purple { background: #EDE9FE; color: #5B21B6; }
+.badge-orange { background: #FFEDD5; color: #9A3412; }
+
+/* ── TABLE ──────────────────────────────────────────────────────── */
+.table-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 24px var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: linear-gradient(90deg, #7B2D00, #C4580A);
+}
+
+thead th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 248, 237, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast);
+}
+
+thead th:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: rgba(232, 98, 10, 0.04);
+}
+
+td {
+  padding: 13px 16px;
+  font-size: 0.88rem;
+  color: var(--dark);
+  vertical-align: middle;
+}
+
+td .donor-name-primary {
+  font-weight: 500;
+}
+
+td .donor-name-secondary {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.no-data {
+  text-align: center;
+  padding: 48px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── DONOR CARDS ─────────────────────────────────────────────────── */
+.donor-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.donor-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top accent bar */
+.donor-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+}
+
+.donor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--shadow);
+}
+
+.donor-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(232, 98, 10, 0.3);
+  flex-shrink: 0;
+}
+
+.donor-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--dark);
+}
+
+.donor-id {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 2px 0 10px;
+}
+
+.donor-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.donor-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--mid);
+}
+
+.donor-total {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.donor-total-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.donor-total-val {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--saffron);
+  font-weight: 700;
+}
+
+/* ── YEARLY REPORT CARDS ────────────────────────────────────────── */
+.yr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.yr-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+
+.yr-card:hover {
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+.yr-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(232, 98, 10, 0.06);
+  pointer-events: none;
+}
+
+.yr-year {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.yr-amount {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--saffron);
+  margin: 6px 0;
+}
+
+.yr-year-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--dark);
+  margin: -14px 0 4px;
+}
+
+.yr-meta {
+  font-size: 0.82rem;
+  color: var(--mid);
+}
+
+.yr-bar-wrap {
+  margin-top: 12px;
+  background: var(--border);
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.yr-bar {
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  transition: width 1s ease;
+}
+
+/* ── DETAIL VIEW INSIDE MODAL ───────────────────────────────────── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detail-item {
+  background: white;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.detail-item.full {
+  grid-column: 1 / -1;
+}
+
+.detail-key {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.detail-val {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.detail-amount {
+  font-size: 1.5rem;
+  color: var(--saffron);
+  font-family: var(--font-display);
+}
+
+/* ── TOAST NOTIFICATION ─────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--dark);
+  color: white;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  z-index: var(--z-toast);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  max-width: 320px;
+  animation: slideLeft 0.3s ease;
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.toast.show    { display: flex; }
+.toast.success { border-left: 4px solid var(--green); }
+.toast.error   { border-left: 4px solid var(--lotus); }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .donor-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-item.full {
+    grid-column: 1;
+  }
+
+  td { font-size: 0.82rem; padding: 10px 12px; }
+  thead th { padding: 12px; font-size: 0.72rem; }
+
+  .toast {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}
